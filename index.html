@@ -81,9 +81,9 @@ h1 i{color:var(--gold);font-style:normal}
 .secondary,.icon{border:1px solid var(--edge);color:var(--paper);background:transparent}
 .secondary:hover,.icon:hover{background:#24221d}
 .icon{min-width:46px;padding:0 12px}
-.smallad{text-align:center;color:#aaa8a0;font-size:13px;line-height:1.65;margin-top:20px}
-.smallad a{font-weight:500;color:var(--paper);white-space:nowrap}
-.smallad svg{height:13px;width:13px;margin-top:-2px}
+.move-timer{text-align:center;color:#aaa8a0;font-size:13px;line-height:1.65;margin-top:20px}
+.move-timer a{font-weight:500;color:var(--paper);white-space:nowrap}
+.move-timer svg{height:13px;width:13px;margin-top:-2px}
 
 
 #maker .page{justify-content:center;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom));gap:26px}
@@ -130,8 +130,8 @@ fieldset{border:none;min-width:0;padding:0;margin:0}
 #manual{font-size:13px}
 @media(min-height:905px){.page{padding-bottom:27px}.meter{margin:20px 0 25px}.letter{padding-top:25px}#maker .page{justify-content:center;gap:25px}}
 @media(max-height:640px){#postmark{display:none}}
-@media(max-height:779px){.page{padding-bottom:max(8px,env(safe-area-inset-bottom))}#night{height:clamp(170px,calc(100dvh - 364px),360px)}.letter{padding-top:11px}.meter{margin:11px 0 14px}#wishText{font-size:16px;margin:4px 0}.smallad{margin-top:15px}#maker .page{gap:14px}}
-@media(max-width:370px){.page{padding-left:20px;padding-right:20px}.primary,.secondary{font-size:15px;padding:0 10px}.smallad{font-size:12px}.tones button{font-size:13px;padding:2px 4px}.meter{gap:6px}}
+@media(max-height:779px){.page{padding-bottom:max(8px,env(safe-area-inset-bottom))}#night{height:clamp(170px,calc(100dvh - 364px),360px)}.letter{padding-top:11px}.meter{margin:11px 0 14px}#wishText{font-size:16px;margin:4px 0}.move-timer{margin-top:15px}#maker .page{gap:14px}}
+@media(max-width:370px){.page{padding-left:20px;padding-right:20px}.primary,.secondary{font-size:15px;padding:0 10px}.move-timer{font-size:12px}.tones button{font-size:13px;padding:2px 4px}.meter{gap:6px}}
 @media(max-height:520px) and (orientation:landscape){#ending .page{display:grid;grid-template-columns:40% 60%;align-items:center;gap:12px;width:min(97%,920px);padding:12px 20px}#night{height:auto;max-height:87dvh}h1{font-size:32px}}
 :lang(en) .tones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 6px;margin:2px 0 12px}
 :lang(en) .tones button{font-size:14px;min-height:35px}
@@ -177,7 +177,7 @@ fieldset{border:none;min-width:0;padding:0;margin:0}
 <button class="primary" id="shareNow"><svg><use href="#send"/></svg>分享賀卡</button>
 <button class="icon replay" aria-label="再看一次"><svg><use href="#repeat"/></svg></button>
 </div>
-<p class="smallad">下個倒數，試試 Renee 開發的 <a href="https://apps.apple.com/app/id6833386347" target="_blank" rel="noopener noreferrer">MOVE Timer <svg><use href="#out"/></svg></a></p>
+<p class="move-timer">下個倒數，試試 Renee 開發的 <a href="https://apps.apple.com/app/id6833386347" target="_blank" rel="noopener noreferrer">MOVE Timer <svg><use href="#out"/></svg></a></p>
 </div>
 </div>
 </section>
