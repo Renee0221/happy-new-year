@@ -19,34 +19,20 @@
 <link rel="canonical" href="https://renee0221.github.io/happy-new-year/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080808'/%3E%3Cpath d='M16 2Q17 15 29 16Q17 17 16 30Q15 17 3 16Q15 15 16 2' fill='%23ffcb6c'/%3E%3C/svg%3E">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080808;color:#f9f4e9;display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;height:100vh;height:100dvh;overflow:hidden;font:14px system-ui,sans-serif}
-main{height:100%;width:100%;min-height:0;display:grid;place-items:center}
-canvas{display:block;height:100%;width:100%;position:absolute;inset:0;object-fit:contain;cursor:pointer}
-main{position:relative}
-nav{display:flex;align-items:center;gap:12px;padding:0 15px max(8px,env(safe-area-inset-bottom));width:min(100%,580px);font:12px ui-monospace,monospace;color:#c9c3b6;font-variant-numeric:tabular-nums}
-input{min-width:36px;flex:1;accent-color:#ffcb71;height:36px;cursor:pointer;margin:0}
-button{display:grid;place-items:center;border:0;font:inherit;background:none;cursor:pointer;color:#ffcf7d;width:36px;height:42px;padding:0}
-button:hover{color:#fff6df}
-button svg{height:20px;width:20px;fill:currentColor}
-:focus-visible{outline:2px solid #ffcb71;outline-offset:1px}
-[hidden]{display:none!important}
+html,body{margin:0;width:100%;height:100%;background:#080808;overflow:hidden;overscroll-behavior:none}
+main{position:fixed;inset:0;height:100vh;height:100dvh;background:#080808}
+canvas{display:block;width:100%;height:100%;object-fit:contain;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:fullscreen{background:#080808}
 </style>
 </head>
 <body>
-<main><canvas id="stage" width="1080" height="1920" aria-label="跨年賀卡動畫。AI 把 Happy New Year 寫成 New York，又寫成 New Yolk，最後倒數、放煙火，再換個時區回到紐約。點一下播放或暫停。"></canvas></main>
-<nav aria-label="動畫播放控制">
-<button id="play" type="button" aria-label="暫停"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icon" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
-<input id="scrub" type="range" min="0" max="24.2" step="0.01" value="0" aria-label="播放位置">
-<span id="clock"></span>
-<button id="restart" aria-label="從頭播放" title="從頭播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg></button>
-</nav>
+<main><canvas id="stage" width="1080" height="1920" role="img" aria-label="跨年賀卡動畫。AI 先畫了紐約，再畫了一顆金色梨子，最後倒數、放煙火，祝你新年快樂！"></canvas></main>
 <script>
 'use strict';
-// Happy New… What? • 所有動作由時間計算，播放、拖曳與影片逐格輸出共用同一條時間軸。
+// Happy New… What? • 所有動作由時間計算，網頁與影片逐格輸出共用同一條時間軸。
 const cv=document.querySelector('canvas');
 let g=cv.getContext('2d',{alpha:false});
-const DURATION=24.2, FPS=30, TAU=Math.PI*2;
+const SECONDS=20, RATE=1.2, DURATION=SECONDS*RATE, FPS=30, TAU=Math.PI*2;
 const {sin,cos,exp,pow,sqrt,abs,max,min,floor,round,hypot}=Math;
 const clamp=x=>max(0,min(1,x)), mix=(a,b,t)=>a+(b-a)*t;
 const ramp=(x,a,b)=>clamp((x-a)/(b-a));
@@ -210,9 +196,9 @@ skyline();
 // 沿用參考動畫的 10px 格點、8×8 Bayer 門檻與每秒 14 次的雜訊更新。
 // 在同一格內換亮度，每次去噪把低頻輪廓換成更細的建築與窗格。
 const REVEAL=1.6, RESET=.36, NX=108, NY=102, Y0=340;
-// 每一段先把前一張圖拆回白點，之後再去噪。保留完整的三秒倒數。
-const EGG_START=5.9, EGG_CLOUD=6.3, EGG_DONE=7.9;
-const EGG_OUT=12.1, CLOCK_CLOUD=12.54, COUNT=12.8, MIDNIGHT=15.8;
+// 每一段先把前一張圖拆回白點，之後再去噪。保留三拍倒數。
+const PEAR_START=5.9, PEAR_CLOUD=6.3, PEAR_DONE=7.9;
+const PEAR_OUT=12.1, CLOCK_CLOUD=12.54, COUNT=12.8, MIDNIGHT=15.8;
 const FIRE_DONE=17.0, ZONE_START=DURATION-2.5;
 const matrix=(()=>{
   let m=[[0]];
@@ -274,7 +260,7 @@ function noiseGrid(w,noise,field,visibility=1){
     }
   }
 }
-// 以每一格當下的荷包蛋或煙火作為去噪目標，保留旋轉與爆開的動作。
+// 以每一格當下的金梨或煙火作為去噪目標，保留旋轉與爆開的動作。
 const layer=document.createElement('canvas'),sample=document.createElement('canvas');
 layer.width=1080;layer.height=1920;sample.width=NX;sample.height=NY;
 const art=layer.getContext('2d'),low=sample.getContext('2d',{willReadFrequently:true});
@@ -331,84 +317,86 @@ function city(t,lit=1,noise=0) {
     glint(x+pan*(z-.37),y,7+q*13,cream,a*(.65+.35*q));
   }
 }
-// 荷包蛋。把波浪狀的蛋白、焦脆的邊和半橢球蛋黃旋轉投影到點陣，每個點保留最靠近鏡頭的表面。
-const eggMesh=[];
-function makeEgg(){
-  const ring=(x,z,y,c,l)=>eggMesh.push([x,z,y,c,l]);
-  for(let j=0;j<225;j++){
-    let u=j/224;
-    const count=round(1090*u)+1;
+// 金梨。由果身的旋轉曲面、彎曲的果梗、帶葉脈的葉片組成。
+const pearMesh=[];
+function modelPear(){
+  const add=(x,y,z,nx,ny,nz,part,grain=0)=>pearMesh.push({x,y,z,nx,ny,nz,part,grain});
+  function profile(a){
+    const u=(1-cos(a))*.5;
+    const r=sin(a)*(181-55*exp(-(((u-.26)/.17)**2))+137*ease(u,.31,.76));
+    return [r, -340*cos(a)+30*exp(-u*77)-19*exp((u-1)*86)];
+  }
+  for(let j=0;j<=265;j++){
+    const a=j*Math.PI/265, [r,y]=profile(a);
+    const [r0,y0]=profile(a-.003), [r1,y1]=profile(a+.003);
+    const slope=Math.atan2(r0-r1,y1-y0),count=max(1,round(r*1.54));
     for(let i=0;i<count;i++){
-      const a=i*TAU/count;
-      const wav=.09*cos(a*3+.1)+.042*sin(a*5+.6)-.044*cos(a*7)+.017*cos(a*11-.4);
-      const r=388*u*(1+wav),x=r*cos(a),z=r*sin(a)*.96;
-      let b=cos(x/31+z/52)+.4*sin(z/18);
-      const lip=ease(u,.8,1);
-      const h=8+b*3+6*cos(a*4)*u+lip*(16+10*cos(a*9))+21*exp(-pow((r-142)/80,2));
-      let shade=.9-.12*(x+z)/510+.07*b-lip*(.28-.18*sin(a*9));
-      const near=hypot(x+11,z+7);
-      shade*=.48+.52*ease(near,171,251);
-      if(u>.965) shade*=.8;
-      if(near>123)ring(x,z,h,u>.976?amber:u>.938?cream:shade>.81?white:cream,shade);
-      if(j===224)for(let k=3;k<21;k+=3) ring(x,z,h-k,k>13?orange:amber,.78-k*.016);
+      const b=TAU*i/count,c=cos(b),s=sin(b);
+      const q=r*(1+.024*cos(3*b+a)+.012*cos(5*b-1));
+      const grain=rand(floor((b+.02)*30),floor(a*48));
+      add(q*c-18*cos(a),y+3*cos(b*4)*sin(a),q*s,
+          cos(slope)*c,sin(slope),cos(slope)*s,0,grain);
     }
   }
-  for(let j=0;j<=105;j++){
-    let v=j/105*Math.PI/2,count=round(sin(v)*490)+1;
-    for(let i=0;i<count;i++){
-      const a=i*TAU/count;
-      let nx=cos(a)*sin(v),nz=sin(a)*sin(v),ny=cos(v);
-      const x=-18+177*nx,z=-11+171*nz;
-      ring(x,z,22+159*ny,null,[nx,ny,nz]);
+  for(let j=0;j<=48;j++){
+    const u=j/48;
+    for(let k=0;k<28;k++){
+      const a=k*TAU/28,r=13+3*cos(u*TAU);
+      add(-18+68*u*u+r*cos(a),-303-138*u,r*sin(a),cos(a),-.32,sin(a),1);
+    }
+  }
+  for(let j=0;j<=96;j++){
+    const u=j/96,half=72*pow(sin(Math.PI*u),.9);
+    for(let k=-30;k<=30;k++){
+      const v=k/30;
+      const vein=abs(v)<.052||abs((u-.18*abs(v))*5.4-round((u-.18*abs(v))*5.4))<.047;
+      add(6+238*u+v*half*.28,-380-58*u-19*sin(u*Math.PI)+v*half,
+          8+sin(u*Math.PI)*(37-32*abs(v)),-.18,v>0?.4:-.45,.85,vein?3:2,v);
     }
   }
 }
-makeEgg();
-const pitch=8.5, cols=124, cells=cols*120;
-const depth=new Float32Array(cells),bright=new Float32Array(cells),colors=new Array(cells);
-function egg(t){
-  const dt=t-EGG_DONE+.16,age=max(0,dt);
-  const pulse=exp(-age*5)*sin(age*16);
-  const yaw=.57*sin(dt*1.08-1.24)-.22,tilt=.77+.19*sin(dt*1.9-.42)+.11*pulse;
-  const roll=-.14+.13*sin(dt*1.63+1.2)+.15*pulse;
-  const cr=cos(roll),sr=sin(roll),ct=cos(tilt),st=sin(tilt),cy=cos(yaw),sy=sin(yaw);
-  const s=1+.065*pulse,dy=908+28*sin(dt*2.95-.15);
-  depth.fill(-1000);
-  for(const p of eggMesh){
-    const x=p[0]*cy-p[1]*sy,z=p[0]*sy+p[1]*cy,y=z*st-p[2]*ct,d=z*ct+p[2]*st;
-    const i=round(((x*cr-y*sr)*s+540)/pitch),j=round(((x*sr+y*cr)*s+dy-360)/pitch);
-    if(i<0||i>=cols||j<0||j>=120)continue;
-    const m=j*cols+i;
-    if(d<=depth[m])continue;
-    depth[m]=d;
-    if(p[3]){colors[m]=p[3];bright[m]=p[4];continue}
-    const n=p[4],nx=n[0]*cy-n[2]*sy,nz=n[0]*sy+n[2]*cy;
-    const ny=nz*st-n[1]*ct,nd=nz*ct+n[1]*st;
-    const l=clamp(-nx*.52-ny*.64+nd*.49);
-    const hot=pow(max(0,-nx*.373-ny*.433+nd*.82),25);
-    const edge=clamp((.28-nd)*3);
-    colors[m]=hot>.37?white:hot>.16?cream:l>.76?'#ffda5c':l>.5?'#ffb328':l>.28?'#ff921d':edge>.56?'#ffb347':'#f37320';
-    bright[m]=.71+.24*l+.19*hot+.08*edge;
-  }
-  const on=1-scatter;
-  glow(540,dy-90,420,amber,.054*on);
-  for(let m=0;m<cells;m++)if(depth[m]>-1000){
-    let v=bright[m],h=rand(m,56);
-    if(v<.72&&v*1.33<h)continue;
-    const r=(v>.74?3.55:3.28)*min(1,pow(v,1.4)+.18);
-    pixel(m%cols*pitch,floor(m/cols)*pitch+360,r,colors[m],min(1,v*1.25),m);
-  }
-  // 蛋黃旁邊的小光芒
-  for(let i=-3;i<=3;i++){
-    const a=-Math.PI/2+i*.32+.042*sin(dt*2.4);
-    const len=(i%2===0?8:5)+round(1.5*sin(dt*3+i));
-    for(let j=0;j<len;j++){
-      const dist=344+30*cos(i*.9)+j*9+15*sin(dt*2.7+i),q=j/len;
-      dot(540+dist*cos(a),dy+dist*sin(a),3.15-q*.55,gold,on*(.67+.33*sin(i+dt*3)));
+modelPear();
+const grid=8.5,stride=127,size=stride*120;
+const pearDepth=new Float32Array(size),pearLight=new Float32Array(size),pearColor=new Array(size);
+function pear(t){
+  const dt=t-PEAR_DONE+.12,age=max(0,dt);
+  const pulse=exp(-age*4.6)*sin(age*15);
+  const yaw=.51*sin(dt*1.62-.51),roll=-.065+.115*sin(dt*1.97-.4)+pulse*.095;
+  const cr=cos(roll),sr=sin(roll),cy=cos(yaw),sy=sin(yaw);
+  const scale=1+.08*pulse,dy=934+17*sin(dt*2.7);
+  pearDepth.fill(-1000);
+  for(const p of pearMesh){
+    const x=p.x*cy-p.z*sy,z=p.x*sy+p.z*cy;
+    const col=round((540+(x*cr-p.y*sr)*scale)/grid);
+    const row=round((dy+(x*sr+p.y*cr)*scale-345)/grid);
+    if(col<0||col>=stride||row<0||row>=120)continue;
+    const m=row*stride+col;
+    if(z<pearDepth[m])continue;
+    pearDepth[m]=z;
+    const nx=p.nx*cy-p.nz*sy,nz=p.nx*sy+p.nz*cy,ny=p.ny;
+    const l=clamp(-.62*nx-.5*ny+.60*nz);
+    if(p.part===0){
+      const rim=pow(1-clamp(nz),3);
+      const gleam=pow(clamp(-.41*nx-.29*ny+.865*nz),26);
+      const fleck=p.grain<.057;
+      pearLight[m]=min(1,.28+.68*l+.44*rim+gleam*.42)*(fleck?.63:1);
+      pearColor[m]=fleck?'#f29c3d':gleam>.37?white:gleam>.12?cream:l>.8?'#ffe17b':
+        l>.52?'#ffca46':l>.23?'#ffa62e':rim>.36?gold:'#ec7f1c';
+    }else if(p.part===1){
+      pearLight[m]=.66+.34*l;pearColor[m]=l>.6?cream:'#ce8138';
+    }else{
+      pearLight[m]=p.part===3?.96:.79+.17*l;
+      pearColor[m]=p.part===3?'#e0ef98':p.grain<0?'#b2e167':'#65b865';
     }
   }
-  for(let [x,y,r] of [[177,661,23],[878,620,19],[883,1140,21],[297,1252,15],[768,1203,10],[141,751,10]]){
-    glint(x,y+sin(dt*2+x)*11,r*(.8+.33*cos(dt*3+x)),gold,on);
+  glow(540,dy,406,amber,.075);
+  for(let m=0;m<size;m++)if(pearDepth[m]>-1000){
+    const v=pearLight[m];
+    if(v<.56&&rand(m,5)>v*1.76)continue;
+    dot(m%stride*grid,floor(m/stride)*grid+345,3.59*min(1,v+.095),pearColor[m],min(1,.49+v*.76));
+  }
+  for(const [x,y,r] of [[214,698,24],[270,630,11],[850,811,18],[908,1047,11],[171,1133,14],[814,1204,24]]){
+    glint(x,y+10*sin(dt*2+x),r*(.8+.35*cos(dt*3+x)),gold);
   }
 }
 // 跨年倒數。數字從字型取樣一次，逐拍透視放大，時鐘向十二點走。
@@ -550,8 +538,8 @@ function rewind(t) {
 // 對話與標題
 const chat=[
   [0,'幫我做一張新年快樂的賀卡',0,.75,'好的，馬上生成',[[1.92,'完成！祝你新年快樂！']]],
-  [3.54,'這是紐約⋯⋯',.4,.85,'你說得完全正確！',[[EGG_CLOUD,'重新生成中'],[8.06,'好了，這次一定對！']]],
-  [9.55,'這是蛋黃耶！',.45,.85,'你說得完全正確！',[[12.08,'這次一起倒數！']]],
+  [3.54,'這是紐約⋯⋯',.4,.85,'你說得完全正確！',[[PEAR_CLOUD,'重新生成中'],[8.06,'好了，這次一定對！']]],
+  [9.55,'這是梨子耶！',.45,.85,'你說得完全正確！',[[12.08,'這次一起倒數！']]],
   [16.28,'新年快樂！',.42,.85,'這次畫對了嗎？',[]],
   [19,'對！就是這個！',.40,.85,'不客氣，',[[21.04,'我再幫你換個時區。',true]]]
 ].map(([start,you,duration,pause,text,more])=>{
@@ -568,7 +556,7 @@ function dialogueAt(t){
   if(!answer)return {you,ai:'',cursor:waiting&&((t-c.end)%.5)<.30};
   const [when,line,append]=answer,typed=1+floor((t-when+.00001)/charTime);
   const ai=(append?c.replies[0][1]:'')+[...line].slice(0,typed).join('');
-  const busy=typed<=line.length||t<REVEAL||(t>=EGG_CLOUD&&t<EGG_DONE);
+  const busy=typed<=line.length||t<REVEAL||(t>=PEAR_CLOUD&&t<PEAR_DONE);
   return {you,ai,cursor:busy&&((t-when)%.54)<.34};
 }
 const typeface='"Avenir Next","Helvetica Neue",Arial,sans-serif';
@@ -591,14 +579,14 @@ function dialogue(t){
   }
 }
 function headline(t){
-  const part=t<EGG_CLOUD||t>=ZONE_START+.95?0:t<CLOCK_CLOUD?1:2;
-  let word=['York','Yolk','Year'][part];
+  const part=t<PEAR_CLOUD||t>=ZONE_START+.95?0:t<CLOCK_CLOUD?1:2;
+  let word=['York','Pear','Year'][part];
   const q=t<REVEAL?1-ramp(t,.53,REVEAL-.075):
     t>DURATION-RESET?ease(t,DURATION-RESET,DURATION-.055):
     t>=ZONE_START?ease(t,ZONE_START+.22,ZONE_START+.95)*(1-ease(t,ZONE_START+.95,ZONE_START+1.48)):
-    t<EGG_OUT?ease(t,EGG_START,EGG_CLOUD)*(1-ramp(t,EGG_CLOUD+.53,EGG_DONE-.075)):
-    ease(t,EGG_OUT,CLOCK_CLOUD)*(1-ramp(t,MIDNIGHT+.19,FIRE_DONE-.08));
-  const alphabet='eaorslxtvikc';
+    t<PEAR_OUT?ease(t,PEAR_START,PEAR_CLOUD)*(1-ramp(t,PEAR_CLOUD+.53,PEAR_DONE-.075)):
+    ease(t,PEAR_OUT,CLOCK_CLOUD)*(1-ramp(t,MIDNIGHT+.19,FIRE_DONE-.08));
+  const alphabet='eaorstxvic';
   if(q>0){
     let chars=word.split('');
     for(let j=1;j<=3;j++)if(q>(3-j)*.32)chars[j]=(t>=COUNT&&t<MIDNIGHT)?'·':alphabet[floor(rand(floor(t*11),j)*alphabet.length)];
@@ -612,12 +600,12 @@ function headline(t){
   if(t<=COUNT||t>=MIDNIGHT)dot(x+width+20,1601,11,red);
   g.letterSpacing='0px';g.textAlign='right';
   let confidence=[98,99,51][part],label='信心 '+confidence+'%',level=confidence/100;
-  if(t<REVEAL||t>=EGG_START&&t<EGG_DONE||t>=MIDNIGHT&&t<FIRE_DONE){
-    const [from,to]=t<REVEAL?[0,REVEAL]:t<EGG_DONE?[EGG_CLOUD,EGG_DONE]:[MIDNIGHT,FIRE_DONE];
+  if(t<REVEAL||t>=PEAR_START&&t<PEAR_DONE||t>=MIDNIGHT&&t<FIRE_DONE){
+    const [from,to]=t<REVEAL?[0,REVEAL]:t<PEAR_DONE?[PEAR_CLOUD,PEAR_DONE]:[MIDNIGHT,FIRE_DONE];
     const step=round(50*ramp(t,from+.06,to-.05));
     label='去噪 '+step+'/50';level=step/50;
-  }else if(t>=EGG_OUT&&t<MIDNIGHT){
-    label='倒數 '+max(1,min(3,Math.ceil(MIDNIGHT-t-1e-7)))+' 秒';
+  }else if(t>=PEAR_OUT&&t<MIDNIGHT){
+    label='倒數 '+max(1,min(3,Math.ceil(MIDNIGHT-t-1e-7)));
     level=clamp((MIDNIGHT-t)/3);
   }else if(t>=ZONE_START+.22&&t<ZONE_START+1.48){
     label='切換時區';level=1-ramp(t,ZONE_START+.22,ZONE_START+1.48);
@@ -630,12 +618,15 @@ function headline(t){
   g.textAlign='left';
 }
 function seek(time) {
-  let t=wrap(time,DURATION);
+  let t=wrap(time,SECONDS)*RATE;
   // 消除逐格輸出時的浮點誤差
   t=round(t*1e7)/1e7;
   const w=t>ZONE_START?t-DURATION:t;
   g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle=bg;
-  g.fillRect(0,0,1080,1920);scatter=0;
+  g.setTransform(1,0,0,1,0,0);
+  g.fillRect(0,0,1080,cv.height);scatter=0;
+  const shift=(cv.height-1920)*.5;
+  g.translate(0,shift);
   if(w< -RESET){
     sky(t,.86);
     scatter=1-ease(w,-1.86,-1.03);
@@ -649,14 +640,14 @@ function seek(time) {
     scatter=0;
     if(w< -1.45)fire(t-.64,1-ease(w,-2.33,-1.45));
     if(w<-.49)rewind(w+.94);
-  }else if(w<EGG_CLOUD){
-    const noise=w<REVEAL?generationTime(w):ramp(t,EGG_START,EGG_CLOUD);
+  }else if(w<PEAR_CLOUD){
+    const noise=w<REVEAL?generationTime(w):ramp(t,PEAR_START,PEAR_CLOUD);
     sky(t,.86*(1-ease(noise,0,.32)));
     if(noise>0)developingCity(w,noise);else city(w);
   }else if(t<CLOCK_CLOUD){
-    const noise=t<EGG_DONE?generationTime(t-EGG_CLOUD):ramp(t,EGG_OUT,CLOCK_CLOUD);
+    const noise=t<PEAR_DONE?generationTime(t-PEAR_CLOUD):ramp(t,PEAR_OUT,CLOCK_CLOUD);
     sky(t,.86*(1-ease(noise,0,.32)));
-    regenerate(t,noise,()=>egg(t));
+    regenerate(t,noise,()=>pear(t));
   }else if(t<MIDNIGHT){
     // 倒數時讓白點退到背景，最後一拍再鋪滿，接到煙火。
     const u=ease(t,COUNT-.08,COUNT+.22)*(1-ease(t,MIDNIGHT-.44,MIDNIGHT));
@@ -670,37 +661,58 @@ function seek(time) {
     const show=t-.64*ease(t,MIDNIGHT,MIDNIGHT+1.3);
     regenerate(t,noise,()=>fire(show,1));
   }
-  dialogue(t);headline(t);
+  const room=max(0,cv.height-1920)*.22;
+  g.translate(0,-room);dialogue(t);
+  g.translate(0,room*2);headline(t);
   g.globalAlpha=1;
 }
-Object.assign(window,{DURATION,FPS,seek});
-const bar=document.querySelector('nav'),slider=document.querySelector('#scrub'),play=document.querySelector('#play'),icon=document.querySelector('#icon'),clock=document.querySelector('#clock');
+Object.assign(window,{DURATION:SECONDS,FPS,seek});
 window.ready=document.fonts.ready.then(()=>{
-  const opts=new URLSearchParams(location.search);
-  if(opts.has('render')){bar.hidden=true;seek(0);return}
-  let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=performance.now(),frame=-1;
-  const draw=()=>{
-    const f=floor(t*FPS);
-    if(f===frame)return;
-    frame=f;seek(t);slider.value=t;
-    clock.textContent=t.toFixed(1).padStart(4,'0')+' / '+DURATION+'s';
-  };
-  const toggle=(next)=>{
-    running=next;last=performance.now();
-    icon.setAttribute('d',running?'M5 4h5v16H5zm9 0h5v16h-5z':'M6 3l14 9L6 21z');
-    play.title=running?'暫停':'播放';play.setAttribute('aria-label',play.title);
-  };
-  function loop(n){
-    if(running&&!document.hidden){t=(t+min(.12,max(0,n-last)/1000))%DURATION;draw()}
-    last=n;requestAnimationFrame(loop);
+  if(new URLSearchParams(location.search).has('render')){seek(0);return}
+  // 以實際經過時間播放，在較慢的裝置上也能保持每輪 20 秒。
+  const frame=cv.parentElement;
+  let start=performance.now(),pausedAt=null,hiddenAt=null,last=-1;
+  function fit(){
+    const h=round(max(1650,min(2320,1080*frame.clientHeight/max(1,frame.clientWidth))));
+    if(h!==cv.height){cv.height=h;last=-1}
   }
-  play.onclick=cv.onclick=()=>toggle(!running);
-  document.querySelector('#restart').onclick=()=>{t=0;toggle(true);draw()};
-  slider.oninput=()=>{t=+slider.value;frame=-1;last=performance.now();draw()};
-  window.addEventListener('keydown',e=>{
-    if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle(!running)}
+  function draw(now){
+    const elapsed=wrap((now-start)/1000,SECONDS);
+    const f=floor(elapsed*FPS);
+    if(f!==last){seek(f/FPS);last=f}
+  }
+  function play(now){
+    if(!document.hidden)draw(pausedAt??now);
+    requestAnimationFrame(play);
+  }
+  document.addEventListener('visibilitychange',()=>{
+    const now=performance.now();
+    if(document.hidden)hiddenAt=now;
+    else if(hiddenAt!==null){if(pausedAt===null)start+=now-hiddenAt;hiddenAt=null}
   });
-  toggle(running);draw();requestAnimationFrame(loop);
+  // 預設填滿頁面。支援全螢幕的瀏覽器可點畫面切換。
+  async function fullscreen(){
+    try{
+      const root=document.documentElement;
+      if(document.fullscreenElement)await document.exitFullscreen();
+      else if(document.webkitFullscreenElement)document.webkitExitFullscreen();
+      else if(document.fullscreenEnabled)await root.requestFullscreen({navigationUI:'hide'});
+      else if(document.webkitFullscreenEnabled)root.webkitRequestFullscreen();
+    }catch{/* 在限制全螢幕的內嵌瀏覽器保留滿版播放。 */}
+  }
+  cv.addEventListener('click',fullscreen);
+  addEventListener('keydown',e=>{
+    if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.code==='KeyF'||e.code==='Enter')fullscreen();
+    if(e.code==='Space'){
+      e.preventDefault();
+      if(pausedAt===null)pausedAt=performance.now();
+      else{start+=performance.now()-pausedAt;pausedAt=null}
+    }
+  });
+  addEventListener('resize',fit);
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(frame);
+  fit();draw(start);requestAnimationFrame(play);
 });
 </script>
 </body>
