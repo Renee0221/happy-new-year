@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant" data-card="">
 <head>
+<!-- New Year edition by Renee. Inspired by Sormi (Elzary), AI Christmas Tree. https://www.elzary.dev/works/ai-christmas-tree -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080808">
@@ -12,10 +13,10 @@
 <meta property="og:title" content="心意 101% ｜ Happy New… What?">
 <meta property="og:description" content="讓 AI 送你一場台北 101 的跨年煙火。">
 <meta property="og:url" content="https://renee0221.github.io/happy-new-year/">
-<meta property="og:image" content="https://renee0221.github.io/happy-new-year/card.jpg?v=8">
+<meta property="og:image" content="https://renee0221.github.io/happy-new-year/card.jpg?v=10">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="跨年夜，金色煙火在台北 101 上空綻放。">
+<meta property="og:image:alt" content="金色煙火在台北 101 上空綻放，排成 2027。">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://renee0221.github.io/happy-new-year/">
 <link rel="alternate" hreflang="zh-Hant" href="https://renee0221.github.io/happy-new-year/">
@@ -47,7 +48,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-
 #tools #listen:hover{color:var(--paper)}
 #received .replay{white-space:nowrap}
 @media(max-width:370px){#tools{gap:1px}#tools button{padding:4px 6px;font-size:12px}#received .replay{font-size:14px;padding:0 8px;gap:5px}}
-.credit .language{font-size:12px;color:var(--quiet);padding:8px 0;margin:-8px 0}
+#ending>.language,#maker>.language{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 6px);min-height:38px;padding:4px 10px;color:var(--quiet);font-size:13px;z-index:2}
+#ending>.language:hover,#maker>.language:hover{color:var(--gold)}
 @media(max-aspect-ratio:3/2){#tools{position:static;flex-shrink:0;order:-1;align-self:stretch;margin:calc(6px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))}}
 #ending{opacity:0;transition:opacity .35s}
 #ending.open{opacity:1}
@@ -81,9 +83,9 @@ h1 i{color:var(--gold);font-style:normal}
 .icon{min-width:46px;padding:0 12px}
 .smallad{text-align:center;color:#aaa8a0;font-size:13px;line-height:1.65;margin-top:20px}
 .smallad a{font-weight:500;color:var(--paper);white-space:nowrap}
-.smallad svg,.credit svg{height:13px;width:13px;margin-top:-2px}
-.credit{text-align:center;color:#98958e;font-size:12px;letter-spacing:.03em;margin-top:8px}
-.credit a{border-bottom:1px solid #706453}
+.smallad svg{height:13px;width:13px;margin-top:-2px}
+
+
 #maker .page{justify-content:center;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom));gap:26px}
 .top{display:flex;align-items:center;justify-content:space-between}
 .top button{min-height:38px;min-width:38px}
@@ -112,7 +114,7 @@ fieldset{border:none;min-width:0;padding:0;margin:0}
 .tones [aria-pressed=true]::after{content:"";position:absolute;height:2px;bottom:0;left:4px;right:4px;background:var(--gold)}
 .muted{color:var(--quiet);font-size:13px;line-height:1.65}
 .bottomLine{display:flex;justify-content:flex-end;min-height:26px;margin-top:7px}
-#maker .credit{margin:0}
+
 #maker form{display:contents}
 #actions{margin-top:-11px}
 #message{text-wrap:pretty}
@@ -128,16 +130,17 @@ fieldset{border:none;min-width:0;padding:0;margin:0}
 #manual{font-size:13px}
 @media(min-height:905px){.page{padding-bottom:27px}.meter{margin:20px 0 25px}.letter{padding-top:25px}#maker .page{justify-content:center;gap:25px}}
 @media(max-height:640px){#postmark{display:none}}
-@media(max-height:779px){.page{padding-bottom:max(8px,env(safe-area-inset-bottom))}#night{height:clamp(170px,calc(100dvh - 364px),360px)}.letter{padding-top:11px}.meter{margin:11px 0 14px}#wishText{font-size:16px;margin:4px 0}.smallad{margin-top:15px}.credit{margin-top:6px}#maker .page{gap:14px}}
-@media(max-width:370px){.page{padding-left:20px;padding-right:20px}.primary,.secondary{font-size:15px;padding:0 10px}.smallad{font-size:12px}.tones button{font-size:13px;padding:2px 4px}.meter{gap:6px}.credit{font-size:11px}}
+@media(max-height:779px){.page{padding-bottom:max(8px,env(safe-area-inset-bottom))}#night{height:clamp(170px,calc(100dvh - 364px),360px)}.letter{padding-top:11px}.meter{margin:11px 0 14px}#wishText{font-size:16px;margin:4px 0}.smallad{margin-top:15px}#maker .page{gap:14px}}
+@media(max-width:370px){.page{padding-left:20px;padding-right:20px}.primary,.secondary{font-size:15px;padding:0 10px}.smallad{font-size:12px}.tones button{font-size:13px;padding:2px 4px}.meter{gap:6px}}
 @media(max-height:520px) and (orientation:landscape){#ending .page{display:grid;grid-template-columns:40% 60%;align-items:center;gap:12px;width:min(97%,920px);padding:12px 20px}#night{height:auto;max-height:87dvh}h1{font-size:32px}}
 :lang(en) .tones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 6px;margin:2px 0 12px}
 :lang(en) .tones button{font-size:14px;min-height:35px}
 :lang(en) .meter{gap:9px;font-size:13px}
 :lang(en) .meter strong b{font-size:18px}
 :lang(en) #wishText{letter-spacing:0;line-height:1.48}
-:lang(en) .credit{letter-spacing:0}
-@media(max-width:370px){:lang(en) .meter{gap:5px;font-size:12px}:lang(en) .meter b{font-size:14px}:lang(en) .meter strong b{font-size:16px;min-width:35px}:lang(en) .row{gap:6px}:lang(en) .tones button{font-size:13px}:lang(en) .credit{font-size:11px}}
+
+@media(max-width:370px){:lang(en) .meter{gap:5px;font-size:12px}:lang(en) .meter b{font-size:14px}:lang(en) .meter strong b{font-size:16px;min-width:35px}:lang(en) .row{gap:6px}:lang(en) .tones button{font-size:13px}}
+:lang(en) #received button{white-space:nowrap;padding:0 10px;gap:6px}@media(max-width:370px){:lang(en) #received button{font-size:13px;padding:0 7px;gap:4px}}@media(max-height:520px) and (orientation:landscape){#ending .page{padding-top:42px}}
 </style>
 </head>
 <body>
@@ -158,8 +161,9 @@ fieldset{border:none;min-width:0;padding:0;margin:0}
 <div id="tools"><button id="listen" type="button" data-state="quiet" aria-label="開啟聲音"><svg aria-hidden="true"><use id="soundGlyph" href="#quiet"/></svg><span id="soundLabel">開啟聲音</span></button><button class="language" type="button">English</button><button id="skip" hidden>跳到祝福 <svg><use href="#arrow"/></svg></button></div>
 </main>
 <section id="ending" class="screen" hidden aria-label="專屬跨年祝福">
+<button type="button" class="language">English</button>
 <div class="page">
-<canvas id="night" width="1080" height="1010" role="img" aria-label="台北 101 煙火與飄落的金粉"></canvas>
+<canvas id="night" width="1080" height="1010" role="img" aria-label="台北 101 上空的 2027 煙火與飄落的金粉"></canvas>
 <div>
 <h1>Happy New <span>Year</span><i>.</i></h1>
 <div class="letter"><p id="recipient"></p><p id="wishText"></p><p id="signed"></p></div>
@@ -174,11 +178,11 @@ fieldset{border:none;min-width:0;padding:0;margin:0}
 <button class="icon replay" aria-label="再看一次"><svg><use href="#repeat"/></svg></button>
 </div>
 <p class="smallad">下個倒數，試試 Renee 開發的 <a href="https://apps.apple.com/app/id6833386347" target="_blank" rel="noopener noreferrer">MOVE Timer <svg><use href="#out"/></svg></a></p>
-<p class="credit">Renee × AI　·　改編自 <a href="https://www.elzary.dev/works/ai-christmas-tree" target="_blank" rel="noopener noreferrer">Sormi</a>　·　<button type="button" class="language">English</button></p>
 </div>
 </div>
 </section>
 <section id="maker" hidden class="screen" aria-label="製作賀卡">
+<button type="button" class="language">English</button>
 <div class="page">
 <canvas id="postmark" width="1080" height="410" aria-hidden="true"></canvas>
 <div class="top"><h2>送一份 <span>101%</span> 的心意</h2><button id="back" aria-label="返回賀卡"><svg><use href="#cross"/></svg></button></div>
@@ -195,7 +199,6 @@ fieldset{border:none;min-width:0;padding:0;margin:0}
 <button type="submit" id="direct" class="secondary"><svg><use href="#send"/></svg>分享</button>
 </div>
 </form>
-<p class="credit">Renee × AI　·　改編自 <a href="https://www.elzary.dev/works/ai-christmas-tree" target="_blank" rel="noopener noreferrer">Sormi</a>　·　<button type="button" class="language">English</button></p>
 </div>
 </section>
 <dialog id="share">
@@ -894,80 +897,204 @@ const themes=[
  ['垂柳',['#ead6af','#ccd5ba','#f1e9d8',gold]],
  ['光環',[gold,cream,'#d7b27d',white]]
 ];
-// 信義區天際線。八節層層向上展開，兩側各有一列煙火發射點。
-const windows101=[];
-function build101(){
-  const put=(x,y,c,r,a,band=-1)=>windows101.push({x,y,r,c,a,band,phase:rand(windows101.length,8)*TAU});
-  for(let j=0;j<2;j++){
-    for(let i=0;i<24;i++){
-      const k=i+j*59,x=44+i*44+14*rand(k,21);
-      if(abs(x-540)<88)continue;
-      const h=(72+rand(k,42)*170)*(j?.53:1)*(.95-.3*abs(x-540)/500);
-      const y0=1242-h;
-      for(let m=-3;m<=3;m++)for(let y=y0;y<1242;y+=7.5){
-        const q=rand(round(y),i*13+m);
-        if(q<.32)continue;
-        put(x+6*m,y,q>.8?cream:gold,2.16,q*(j?.67:.47)*min(ease(x,17,120),ease(x,1050,966)));
-      }
-      if(i%4===1&&!j)for(let m=0;m<5;m++)put(x,y0-m*6,pale,1.74,.7);
+// Orbit the eight tiers in world coordinates. Keep the mast and pavement in frame as the camera cranes up.
+function fly101(t,still){
+  const dir=story.fx===1?-1:1;
+  const dolly=still?1:ease(t,.66,2.48);
+  const yaw=dir*(still?.76+.15*sin(.54*t):mix(-.99,.76,ease(t,-.26,5.45)));
+  const nx=sin(yaw),nz=cos(yaw);
+  const dist=mix(1110,1780,dolly),eye=mix(184,408,dolly)+34*sin(yaw*2);
+  const tip=mix(371,610,dolly)+7*cos(3*yaw),floorY=mix(1276,1248,dolly);
+  const pitch=Math.atan2(432-eye,dist),ct=cos(pitch),st=sin(pitch);
+  const v=(y)=>((y-eye)*ct-dist*st)/(dist*ct+(y-eye)*st);
+  const f=(floorY-tip)/(v(880)-v(0)),cy=floorY+f*v(0);
+  const project=(x,y,z)=>{
+    const d=dist-x*nx-z*nz,k=f/(d*ct+(y-eye)*st);
+    return [540+(x*nz-z*nx)*k,cy-((y-eye)*ct-d*st)*k,k];
+  };
+  return {nx,nz,yaw,dist,tip,floorY,project};
+}
+// Sides are expressed in local tangent and outward normal coordinates.
+const floors101=[];
+function tier101(h0,h1,w0,w1,id){
+  const lights=[];
+  const rows=round((h1-h0)/5.75),cols=round(max(w0,w1)/5.7);
+  for(let j=0;j<=rows;j++){
+    const y=mix(h0,h1,j/rows),w=mix(w0,w1,j/rows);
+    for(let i=0;i<=cols;i++){
+      const q=rand(j*53+i,id+3),u=i/cols;
+      const rim=j===rows||!j,edge=i===cols||!i;
+      const rail=(j===rows-1||id===0&&j===rows-2);
+      const bright=rim||edge||rail;
+      const color=bright?(j===rows||!i?white:gold):q>.8?cream:j%3===1?pale:'#cbbda6';
+      const a=bright?(rail?.8:1):(.32+.49*q)*(i%4===1?.61:1);
+      lights.push([(u-.5)*w,y,w*.5,color,bright?2.6:2.07,a,bright,q]);
     }
   }
-  function facade(top,h,wt,wb,band,base=false){
-    const count=round(h/6);
-    for(let n=0;n<=count;n++){
-      const y=top+h*n/count,w=mix(wt,wb,n/count);
-      const cols=round(max(wt,wb)/6.3);
-      for(let j=0;j<=cols;j++){
-        const u=j/cols,x=540+(u-.5)*w;
-        const edge=j===0||j===cols||j===round(cols*.67);
-        const lip=n===0||n===1||n===count;
-        const v=rand(band*231+n,j);
-        const c=lip||edge?(n===0||j===0?white:gold):v>.81?cream:n%3===1?'#d2c6ad':'#ae9e86';
-        const lit=lip||edge?.98:((u>.68?.26:.49)+.46*v)*(j%4===0?.62:1);
-        put(x,y+(u<.67?u:2*(1-u))*(base?15:11),c,edge||lip?2.86:2.17,lit,band);
+  if(id>0&&id<=8)for(let n=1;n<=3;n++)for(const sign of [-1,1]){
+    lights.push([sign*(w1/2+3.3*n),h1+3.8*n,w1*.5+2*n,cream,2.32,.99,true,.5]);
+  }
+  if(!id)for(let j=0;j<32;j++){
+    const t=TAU*j/32;
+    lights.push([21*cos(t),140+21*sin(t),65,pale,2.84,1,true,.2]);
+  }
+  floors101.push({id,h0,h1,w0:w0*.5,w1:w1*.5,lights});
+}
+tier101(0,158,174,116,0);
+for(let j=0;j<8;j++)tier101(165+j*62,220+j*62,96-j*2,123-j*2.3,j+1);
+tier101(661,681,86,92,9);tier101(687,741,67,54,10);
+tier101(746,775,48,39,11);
+function illuminate101(cam,t){
+  const {nx,nz,dist,project,tip}=cam;
+  const faces=[[1,0],[0,1],[-1,0],[0,-1]].map(([a,b])=>[a,b,a*nx+b*nz]).filter(k=>k[2]>.011).sort((a,b)=>a[2]-b[2]);
+  glow(540,tip+58,121,gold,.067);
+  for(const {id,h0,h1,w0,w1,lights} of floors101){
+    for(const [a,b,light] of faces){
+      const f=ease(light,w1/dist,.195);
+      if(!f)continue;
+      const face=(u,h,w)=>project(a*w+b*u,h,b*w-a*u);
+      g.fillStyle=bg;g.globalAlpha=.98*f;
+      g.beginPath();
+      for(const [u,h,w] of [[-w0,h0,w0],[w0,h0,w0],[w1,h1,w1],[-w1,h1,w1]]){
+        const [x,y]=face(u,h,w);g.lineTo(x,y);
+      }
+      g.closePath();g.fill();
+      const shade=(.65+.33*light)*(a?.76:1),pulse=exp(-(((t*3.45-id)%10)**2)*.42);
+      for(const [u,h,w,col,r,alpha,bright,seed] of lights){
+        const [x,y,k]=face(u,h,w);
+        const intensity=(bright?.97:shade)*(.94+.06*sin(t*5+seed*13))+.29*pulse;
+        dot(x,y,r*k**.79,col,alpha*f*intensity);
+      }
+      if(id>0&&id<9&&light>.56){
+        const [x,y]=face((id%2?1:-1)*w1,h1,w1);
+        glint(x,y,10+6*sin(6*t+id),cream,pow(.5+.5*cos(t*4+id*1.72),5));
       }
     }
   }
-  facade(1070,162,124,182,0,true);
-  for(let i=0;i<8;i++){
-    const y=1011-i*62;
-    facade(y,54,125-i*2.6,99-i*2.6,i+1);
-    for(let s of [-1,1])for(let d=0;d<3;d++)put(540+s*(63-i*1.3+d*4),y-d*4,cream,2.51,.9,i+1);
+  for(let j=0;j<19;j++){
+    const [x,y,k]=project(0,775+j*5.78,0);
+    dot(x,y,2.55*k**.7,j%2?gold:white,1);
   }
-  facade(553,20,90,83,9);facade(494,56,53,65,9);
-  facade(469,22,39,46,9);
-  for(let j=0;j<17;j++)put(540,469-j*5.8,j%2===0?white:gold,2.65,1,9);
-  for(let j=0;j<26;j++){
-    const a=j*TAU/26;put(540+23*cos(a),1090+23*sin(a),pale,2.8,1,0)
-  }
-  for(let j=0;j<148;j++)put(58+j*6.5,1248,amber,2.1,.7);
+  glint(540,tip,19+3*sin(6*t),gold,.99);
+  glow(540,tip,51,cream,.08);
 }
-build101();
-function tower(age,light=1){
-  const tip=ease(age,.66,1.17);
-  glow(540,1045,420,amber,.078*light);
-  for(const p of windows101){
-    const f=p.band<0?1:ease(age,.01+.077*p.band,.22+.077*p.band);
-    const b=light*(.86+.14*sin(age*(2+.32*p.phase)+p.phase))*p.a;
-    dot(p.x,p.y,p.r,p.c,b*(.17+.83*f));
-  }
-  glint(540,370,tip*(20+5*cos(age*3.5)),gold,light);
-  for(let i=0;i<7;i++){
-    const [x,y]=[[306,1051],[390,1108],[712,1057],[908,1174],[185,1164],[477,887],[596,651]][i];
-    glint(x,y,5+10*pow(.5+.5*sin(age*3+i*2.4),3),cream,.92*light);
-  }
-  for(let k=0;k<311;k++){
-    const u=rand(k,42),d=rand(k,7);
-    dot(72+930*u+6*sin(4*age+k),1264+d*72,1.8+rand(k,84),k%3?amber:cream,light*(1-d)*.46*(.57+.42*sin(4*age+k)));
+
+const district101=[];
+for(let ring=0;ring<3;ring++){
+  const radius=434+ring*273,num=38+ring*22;
+  for(let i=0;i<num;i++){
+    const k=ring*73+i,az=TAU*(i+.32*ring)/num,r=radius+37*rand(k,5);
+    const w=40+25*rand(k,66),h=55+32*ring+rand(k,31)**2*139,spire=k%6===0;
+    const pts=[];
+    for(let b=0;b<2;b++)for(let m=0;m<8;m++)for(let j=0;j<=h/7.8;j++){
+      const v=rand(155*k+11*j+m,b);
+      if(v<.34&&m&&j)continue;
+      pts.push([m*w/8-w/2,h-j*7.8,b,v]);
+    }
+    district101.push({x:r*sin(az),z:r*cos(az),w,h,pts,spire,ring});
   }
 }
+function district(cam,t){
+  const {project,nx,nz,floorY}=cam;
+  glow(540,1120,430,amber,.062);
+  const visible=[];
+  for(const b of district101){
+    const z=b.x*nx+b.z*nz;
+    if(z>160)continue;
+    const [x]=project(b.x,b.h,b.z);
+    if(x<-50||x>1130)continue;
+    visible.push([z,b]);
+  }
+  visible.sort((a,b)=>a[0]-b[0]);
+  for(const [depth,{x,z,w,h,pts,spire,ring}] of visible){
+    const [cx,roof,k]=project(x,h,z);
+    const fade=ease(depth,160,30)*min(ease(cx,-15,120),ease(cx,1095,960));
+    const brightness=(.82-.21*ring)*fade;
+    const half=w*.5,dx=nx*cam.dist-x,dz=nz*cam.dist-z;
+    const sideX=dx>0?1:-1,sideZ=dz>0?1:-1;
+    g.fillStyle=bg;g.globalAlpha=.91*fade;
+    const width=k*w*(abs(dx)+abs(dz))/hypot(dx,dz);
+    g.fillRect(cx-width*.49,roof,width*.98,floorY-roof+1);
+    for(const [u,v,side,q] of pts){
+      const [px,py,sc]=project(x+(side?sideX*half:u),v,z+(side?u:sideZ*half));
+      let a=brightness*q*(side?.64:.98)*min(ease(py,floorY+12,floorY-5),ease(px,22,109),ease(px,1058,971));
+      if(a<.046)continue;
+      dot(px,py,2.44*sc,q>.87?cream:gold,a*(.88+.12*sin(t*3+q*29)));
+    }
+    if(spire)for(let m=0;m<8;m++)dot(cx,roof-m*6.5*k,2.45*k,m===7?white:gold,brightness);
+  }
+  // Street lights at the foot of the far blocks extend to the riverfront.
+    for(let i=0;i<164;i++){
+      const x=30+wrap(i*6.25+cam.yaw*178,1025),margin=min(ease(x,40,124),ease(x,1040,950));
+      const h=6+floor(9*rand(floor(i/7),19));
+      for(let j=0;j<h;j++){
+        const q=rand(i,j+94);
+        if(q<.2)continue;
+        dot(x,floorY-j*6.15,1.81+q*.45,q>.9?cream:gold,margin*(.15+.51*q)*(1-.52*j/h));
+      }
+    }
+    for(let i=0;i<148;i++)dot(61+i*6.5,floorY+10,2.1,amber,.55);
+  for(let i=0;i<300;i++){
+    const u=rand(i,42),d=rand(i,7);
+    dot(73+930*u+7*sin(4*t+i),floorY+17+d*56,1.7+rand(i,84),i%3?amber:cream,(1-d)*.39*(.57+.42*sin(4*t+i)));
+  }
+}
+// Sample hand-drawn numerals so that firework constellations are identical on every platform.
+const yearSparks=['M-45 -27 C-44 -90 52 -89 45 -29 C43 0 5 18 -44 66 L52 66',
+  'M0 -71 C-61 -71 -61 71 0 71 C61 71 61 -71 0 -71 Z',
+  '', 'M-57 -67 L48 -67 L-23 78'];
+yearSparks[2]=yearSparks[0];
+const shells27=yearSparks.map((path,n)=>{
+  const c=document.createElement('canvas').getContext('2d'),p=new Path2D(path);
+  c.lineWidth=31;c.lineJoin='round';c.lineCap='butt';
+  const sparks=[];
+  for(let x=-70;x<=70;x+=7)for(let y=-84;y<=84;y+=7){
+    if(c.isPointInStroke(p,x,y))sparks.push([x,y,rand(x*101+y,n),rand(y*42+x,n+96)]);
+  }
+  return {cx:540+149*(n-1.5),cy:464,at:1.63+n*.088,sparks};
+});
+function newYearSky(t,cam,still){
+  for(const {cx,cy,at,sparks} of shells27){
+    const dt=still?2.95:t-at;
+    if(dt<-.56)continue;
+    const span=(cx-540)/224;
+    for(let k=0;k<28&&dt<.3;k++){
+      const u=(dt+.56-k*.01)/.56;
+      if(u<0||u>1)continue;
+      const x=mix(540+53*Math.sign(span),cx,u)+span*28*sin(PI*u);
+      const y=mix(937,cy,1-(1-u)**1.55);
+      dot(x,y,4.5-.116*k,k<4?white:gold,1-k/28);
+      if(!k)glint(x,y,14,cream,.82);
+    }
+    if(dt<0)continue;
+    const flare=exp(-8*dt),flight=1-ease(dt,.12,.61);
+    glow(cx,cy,122+30*flight,gold,.058+.34*flare);
+    glint(cx,cy,34*flare,cream,flare);
+    for(let j=0;j<sparks.length;j++){
+      const [x,y,v,w]=sparks[j];
+      const d=clamp(dt/(.4+.16*v)),spread=(1-(1-d)**3)*(1+.102*sin(d*PI));
+      const flicker=.5+.5*sin(7.5*t+TAU*v+span),fall=wrap(w+t*(.42+.13*v),1);
+      const px=cx+spread*(x+flight*25*(v-.5))+1.4*sin(t*3+v*17);
+      const py=cy+spread*(y+flight*27*(w-.5))-22*sin(PI*d)+1.25*cos(t*5+w*12);
+      if(j%3===0){
+        const s=1-exp(-dt*3.9),sparkA=(1-ease(dt,.34,1.12))*(.45+.55*v);
+        dot(cx+s*(x*1.32+93*(v-.5)),cy+s*(y*1.2+54*(w-.5))+54*dt*dt,1+1.32*v,cream,sparkA);
+      }
+      if(j%6===0&&dt>.35)dot(px+(v-.5)*48*fall,py+66*fall*fall,1.92,gold,(1-fall)*.66*ease(dt,.35,.67));
+      dot(px,py,2.58+.73*flicker+.37*w,v<.29?white:w<.24?pale:gold,.75+.25*flicker);
+      if(j%31===8&&flicker>.8)glint(px,py,10,cream,ease(flicker,.8,1)*.9);
+    }
+  }
+}
+
 const launches=[
- [0,257,730,207,0],[.09,821,632,195,1],[.54,597,570,196,2],
- [1.04,864,904,142,0],[1.24,190,956,150,1],[1.81,331,516,147,1],
- [2.17,735,751,231,0],[2.72,253,738,197,2],[3.11,812,485,131,1],
- [3.78,514,602,217,0],[4.34,190,894,150,1],[4.84,822,735,214,3],
- [5.28,280,581,199,0],[5.84,477,794,206,1],[6.11,897,865,116,0],
- [6.61,748,585,214,0],[6.82,262,755,208,1]
+ [.49,241,707,206,0],[.61,824,762,219,1],[.87,798,583,141,2],
+ [1.18,193,931,136,3],[1.34,873,931,140,0],
+ [2.01,223,780,211,1],[2.27,832,779,203,0],
+ [2.93,759,912,146,3],[3.33,269,879,187,0],[3.67,866,743,173,1],
+ [4.19,197,695,160,3],[4.63,803,821,220,0],[4.77,269,860,172,1],
+ [5.12,676,680,116,2]
+
 ].map(([at,x,y,r,hue],i)=>{
   const count=round(32+r*.22);
   const sparks=Array.from({length:count},(_,j)=>{
@@ -1017,48 +1144,62 @@ function bloom(s,dt,opacity,still=false){
       const q=j/16,d=dt-min(dt*.95,heart||star||ring?.18:willow?.88:.38+.29*p.k)*q;
       const v=1-exp(-3.18*d);
       const px=x+v*vx+8*d*d,py=y+v*vy+(heart||star||ring?22:willow?153+32*p.k:52+51*p.k)*d*d;
-      const a=alpha*(1-.81*q)*min(ease(px,12,77),ease(px,1069,1002),ease(py,310,391),ease(py,1254,1110));
+      const a=alpha*(1-.81*q)*min(ease(px,12,77),ease(px,1069,1002),ease(py,351,404),ease(py,1254,1110));
       dot(px,py,j?2.18-q:3+p.k,j===0&&i%4!==0?white:tone,a);
       if(!j&&p.k<.105)glint(px,py,9+2*cos(25*dt),tone,a);
     }
   }
 }
-function fireworksScene(age,still=false){
-  const alive=still?1:ease(age,-.05,.32);
-  g.save();g.globalCompositeOperation='lighter';
-  if(!still){
-    for(const s of launches)if(age>=s.at-.5&&age<s.at+2)bloom(s,age-s.at,1);
-  }else{
-    // 定格餘暉只做緩慢呼吸，讓文字一直可以閱讀。
-    for(const i of [0,1]){
-      bloom(launches[i],.57+.025*sin(age*.9+i),.82+.07*sin(age*2+i),true);
-    }
 
-  }
-  for(let j=0;j<8;j++){
-    const phase=still?.46+j*.014+.035*cos(age+j):wrap(age-j*.087,2.36);
-    if(phase>1.32)continue;
-    for(let l=0;l<5;l++)for(const sign of [-1,1]){
-      const velocity=147+138*rand(l,j);
-      for(let k=0;k<11;k++){
-        const q=phase-.018*k;
-        if(q<=0)continue;
-        const x=540+sign*(54+(1-exp(-1.85*q))*velocity*(.38+.48*l/4));
-        const y=1021-j*62-(232+146*rand(j+2,l))*q+243*q*q;
-        const a=alive*(1-ease(q,.52,1.32))*(1-k/11)*(still?.38:.61);
-        dot(x,y,k?1.88:2.66,k?gold:cream,a);
+// Fountains travel up the eight ribs. Each jet starts at a projected eave.
+function fan101(cam,t,still){
+  for(let i=0;i<8;i++){
+    const age=still?.47+.06*sin(.8*t+i*.33):wrap(t-.24-.083*i,1.85);
+    if(age>1.4)continue;
+    const w=61-i*1.15;
+    for(const sign of [-1,1]){
+      const [cx,cy,sc]=cam.project(sign*w,220+62*i,-sign*w*Math.tanh(cam.yaw*4.5));
+      for(let j=0;j<6;j++){
+        const v=rand(i*6+j,57),dx=(135+38*v)*(1+j*.23),dy=(305+83*v)*(1-.088*j);
+        for(let k=0;k<15;k++){
+          const q=age-.019*k;
+          if(q<0)break;
+          const x=cx+sign*sc*dx*(1-exp(-1.76*q)),y=cy+sc*(226*q*q-dy*q);
+          const a=ease(q,1.4,.52)*ease(y,1237,1167)*(1-k/15)*(still?.54:.88);
+          dot(x,y,k?1.94:3.36,k?gold:cream,a);
+        }
       }
     }
   }
-  g.restore();
-  tower(still?12+age:age,alive);
-  for(let i=0;i<71;i++){
+}
+function fireworksScene(age,still=false){
+  if(age<0)return;
+  const cam=fly101(age,still);
+  g.save();
+  district(cam,age);
+  g.globalCompositeOperation='lighter';
+  if(still){
+    bloom(launches[5],.66+.03*sin(age),.94,true);
+    bloom(launches[6],.63+.03*cos(age),.96,true);
+  }else{
+    for(const s of launches)if(age>=s.at-.5&&age<s.at+2){
+      const shift=(cam.yaw-fly101(s.at,false).yaw)*113;
+      bloom({...s,x:s.x+shift},age-s.at,s.at===.87?ease(age,1.91,1.5):1);
+    }
+  }
+  fan101(cam,age,still);
+  g.globalCompositeOperation='source-over';
+  illuminate101(cam,age);
+  for(let i=0;i<86;i++){
     const u=wrap(rand(i,7)+age*(.052+rand(i,51)*.055),1);
     const x=60+950*rand(i,1)+18*cos(i+u*8),y=355+935*u;
     const k=sin(u*PI)*(.44+.4*cos(4*age+i));
     if(i%17===0)glint(x,y,7+4*cos(age*3+i),gold,k);
     else dot(x,y,1.16+1.45*rand(i),i%4?gold:white,k);
   }
+  g.globalCompositeOperation='lighter';
+  newYearSky(age,cam,still);
+  g.restore();
 }
 
 function rewind(t) {
@@ -1252,9 +1393,9 @@ function movie(time){
     if(t>=COUNT)count(t);
     if(t>MIDNIGHT-.5)fireworksScene(t-MIDNIGHT);
   }else{
-    const noise=1-ease(t,MIDNIGHT+.06,FIRE_DONE);
+    const noise=1-ease(t,MIDNIGHT+.06,FIRE_DONE-.24);
     sky(t,.86*(1-ease(noise,0,.32)));
-    regenerate(t,noise,()=>fireworksScene(t-MIDNIGHT-.5*ease(t,MIDNIGHT,MIDNIGHT+1.24)));
+    regenerate(t,noise,()=>fireworksScene((t-MIDNIGHT)/RATE));
   }
   const extra=cv.height-1920;
   // 對話和標題分開定位，較矮的桌面視窗也要為 101 的塔尖保留空間。
@@ -1308,8 +1449,8 @@ function heartOnCanvas(x,y,r){
 function postcard(canvas,age=3){
   const ctx=canvas.getContext('2d');
   clearCanvas(ctx);inContext(ctx,()=>{
-    g.save();g.translate(0,-303);sky(age,.98);fireworksScene(age,true);g.restore();
-    g.globalAlpha=1;g.letterSpacing='-4px';g.textAlign='left';
+    g.save();g.translate(0,-259);sky(age,.98);fireworksScene(age,true);g.restore();
+    g.translate(0,54);g.globalAlpha=1;g.letterSpacing='-4px';g.textAlign='left';
     const x=74+type('Happy New',74,1121,111,white,typeface,630,600)+27;
     const w=type('Year',x,1121,111,gold,typeface,954-x,600);dot(x+w+16,1113,10,red);
     g.letterSpacing='0px';g.globalAlpha=1;
@@ -1341,7 +1482,6 @@ function postcard(canvas,age=3){
     const ticks=isEN()?28:36;
     for(let i=0;i<ticks;i++){g.fillStyle=i<value*ticks/100?gold:'#3b3226';g.fillRect(633-(ticks-i)*9,1666,5,28)}
     if(value===101)heartOnCanvas(975,1678,23*(1+.6*exp(-6*(age-.99))*sin(22*(age-.99))));g.textAlign='center';
-    type(tr('Renee × AI    ·    改編自 Sormi','Renee × AI    ·    Inspired by Sormi'),540,1832,33,fog);
   });
 }
 
@@ -1356,7 +1496,6 @@ const uiStrings={
  '跳到祝福':'Skip to card','AI 信心':'AI confidence','我的心意':'My heart',
  '換我送一張':'Make a card','再看一次':'Replay','修改':'Edit','分享賀卡':'Share card',
  '下個倒數，試試 Renee 開發的':'Next countdown? Try Renee’s',
- 'Renee × AI　·　改編自':'Renee × AI  ·  Inspired by',
  '送一份':'With','的心意':'love','送給誰':'To','你的署名':'From','名字各限 12 字':'Up to 12 characters per name',
  '新年祝福':'New Year wish','換一句':'Another wish','預覽賀卡':'Preview','分享':'Share',
  '分享這張賀卡':'Share this card','下載專屬動畫 HTML':'Download animation (HTML)','儲存祝福圖片':'Save card image','用 LINE 分享':'Share on LINE',
@@ -1417,7 +1556,7 @@ function setEnd(){
   $('signed').textContent='From '+story.from;
   $('received').hidden=editing;
   $('created').hidden=!editing;
-  $('night').setAttribute('aria-label',tr('台北 101・'+themes[story.fx][0]+'煙火','Fireworks over Taipei 101'));
+  $('night').setAttribute('aria-label',tr('台北 101・'+themes[story.fx][0]+'煙火與 2027 字樣','Fireworks spelling out 2027 over Taipei 101'));
 }
 function finish(age=0,natural=false){
   if(!natural)silence();
