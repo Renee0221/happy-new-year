@@ -900,8 +900,8 @@ const themes=[
 // Orbit the eight tiers in world coordinates. Keep the mast and pavement in frame as the camera cranes up.
 function fly101(t,still){
   const dir=story.fx===1?-1:1;
-  const dolly=still?1:ease(t,.66,2.48);
-  const yaw=dir*(still?.76+.15*sin(.54*t):mix(-.99,.76,ease(t,-.26,5.45)));
+  const dolly=still?1:ease(t,1.20,2.54);
+  const yaw=dir*(still?.76+.15*sin(.54*t):(-1.02+.71*ease(t,.17,1.96)+.43*ease(t,1,3.63)+.64*ease(t,3.67,5.54)));
   const nx=sin(yaw),nz=cos(yaw);
   const dist=mix(1110,1780,dolly),eye=mix(184,408,dolly)+34*sin(yaw*2);
   const tip=mix(371,610,dolly)+7*cos(3*yaw),floorY=mix(1276,1248,dolly);
@@ -944,7 +944,139 @@ tier101(0,158,174,116,0);
 for(let j=0;j<8;j++)tier101(165+j*62,220+j*62,96-j*2,123-j*2.3,j+1);
 tier101(661,681,86,92,9);tier101(687,741,67,54,10);
 tier101(746,775,48,39,11);
-function illuminate101(cam,t){
+// A five-storey light show on the south face. The rising shoot replaces the letters one row at a time.
+const sign101 = [
+  ['##.....##','##.....##','###...###','.##...##.','.##...##.','..##.##..','..##.##..','...###...','...###...'],
+  ['########.','########.','##.......','##.......','#######..','##.......','##.......','########.','########.'],
+  ['..#####..','.#######.','##.....##','##.......','##..#####','##.....##','##.....##','.#######.','..######.'],
+  ['...###...','..#####..','..##.##..','.##...##.','.##...##.','.#######.','#########','##.....##','##.....##'],
+  ['##.....##','###....##','####...##','##.##..##','##.###.##','##..##.##','##...####','##....###','##.....##']
+];
+
+const seedLEDs=[];
+for(let row=0;row<5;row++){
+  const tier=floors101[7-row];
+  for(let j=0;j<9;j++)for(let i=0;i<9;i++){
+    if(sign101[row][j][i]!== '#')continue;
+    const k=seedLEDs.length,h=tier.h0+47.8-j*5.35,u=(i-4+(row===1?.4:0))*6.25;
+    const z=mix(tier.w0,tier.w1,(h-tier.h0)/55)+.8;
+    seedLEDs.push({u,h,z,row,r:rand(k,103),v:rand(k,104),s:rand(k,105),lit:1.02+.112*row+j*.005});
+  }
+}
+// One growth front in building coordinates. Bottom 0, sign 294..585, spire 880.
+function growth101(t){
+  const a=clamp((t-1.97)/2.13);
+  return 602*(1.34*a-.34*a*a)*ease(a,0,.16);
+}
+function wallDepth101(h){
+  return h<158?89-28*h/158:61-8*(h-158)/450;
+}
+function stemAxis101(h,t){
+  const a=h/602;
+  return (12*sin(3.85*PI*a-.35)+3*sin(8.4*PI*a)+2.7*sin(3*t-4*a))*ease(h,0,112);
+}
+// Relight each storey only after the leaves have dissolved.
+function letterDim101(id,t,u,bright,h,front){
+  if(id>8)return 1;
+  const sign=id>=3&&id<=7?ease(t,.87+.106*(7-id),1.075+.109*(7-id)):0;
+  const plant=ease(front,h-75,h-17)*ease(h,649,586);
+  const cover=max(sign*(1-ease(abs(u),28,46)),plant*(1-ease(abs(u),34,53)));
+  return 1-(bright?.895:.972)*cover*ease(t,5.27,4.93);
+}
+function lightFlight101(cam,t,front){
+  if(t<1||t>4.6)return;
+  for(const {u,h,z,r,s,v,lit} of seedLEDs){
+    if(t<=lit)continue;
+    // A row of LEDs turns into green and gold pollen only when touched.
+    const distance=front+max(0,t-4.10)*212-h+19-abs(u)*.49+(r-.5)*12;
+    const q=clamp(distance/49);
+    if(q>=1)continue;
+    const on=ease(t,lit,lit+.075),leaf=ease(q,.02,.67),dir=u<0?-1:1;
+    const du=dir*leaf*(11+26*s);
+    const [x,y,k]=cam.project(u+du,h+q*(13+21*v)-18*q*q,z+q*8);
+    const rad=3.26*k**.74*(1+.21*exp(-10*(t-lit)))*(1-.51*leaf);
+    const hue=q>.09?(v<.57?'#d4ee98':gold):(s<.42?'#ffdf95':'#fff4ca');
+    const a=on*ease(q,.98,.27);
+    dot(x,y,rad,hue,a);
+    if(v>.83&&q>0)glint(x,y,9*sin(q*PI),cream,a);
+  }
+  for(let j=0;j<5;j++){
+    const tier=floors101[7-j],a=ease(t,1+j*.112,1.18+j*.112)*ease(front,tier.h1,tier.h0);
+    if(a<=0)continue;
+    const [x,y,k]=cam.project(0,tier.h0+26,(tier.w0+tier.w1)*.5);
+    glow(x,y,47*k,'#ffcb60',a*.087);
+  }
+}
+// Curved centre vein and tapered leaf blades. The two leading leaves ride the
+// growing tip, with smaller leaves unfurling at the nodes below them.
+const shoot101=[];
+for(let i=0;i<=21;i++){
+  const l=i/21,n=Math.floor(5.35*(sin(PI*l)**.81)*(1.14-.35*l));
+  for(let j=-n;j<=n;j++)shoot101.push({l,b:j/5.35,vein:j===0,seed:rand(i,j+27)});
+}
+function sprout101(cam,t,front){
+  if(t<1.78)return;
+  const {project}=cam,age=t-1.97,fade=ease(t,5.245,4.925);
+  const [rx,ry]=project(0,6,wallDepth101(6));
+  const seed=ease(t,1.78,2.035)*ease(t,2.62,2.04);
+  glow(rx,ry-4,50,'#d9ec9d',.41*seed);
+  glint(rx,ry-4,16+5*cos(age*11),pale,seed);
+  if(front<8)return;
+  const size=ease(front,5,121);
+  const reach=size*(39+18*ease(front,164,365)+33*ease(front,426,593));
+  const head=max(6,front-reach), tipX=stemAxis101(head,t);
+  const leafGreen='#a1d78d',veinGreen='#e1faac',lightGreen='#bfeb93';
+  const paint=(u,h,z,r,c,a,k)=>{
+    if(a<=.01)return;
+    const drift=ease(t,4.785+rand(k,22)*.2,5.235+rand(k,21)*.06);
+    if(drift>.001){
+      const w=rand(k,52);
+      u+=drift*((u<0?-1:1)*(14+65*w)+18*sin(k));
+      h+=drift*(48+29*sin(k+1))-32*drift*drift;
+      r*=1-.52*drift;a*=ease(drift,.93,.08);
+      if(drift>rand(k,47)*.55)c=w<.5?gold:cream;
+    }
+    const [x,y,m]=project(u,h,z);
+    dot(x,y,m**.76*r,c,a*(.944+.056*sin(k+t*5)));
+  };
+  // Start at the foot of the building and keep this point planted through the orbit.
+  for(let n=0;n*5.1<=head-4;n++){
+    const h=4+n*5.1,x=stemAxis101(h,t),z=wallDepth101(h);
+    for(let d=-1;d<=1;d++)paint(x+d*4.35,h,z,2.73,d===0?veinGreen:d<0?lightGreen:'#82bb79',d===0?1:.89,n*3+d);
+  }
+  function blade(base,side,length,span,open,key,leading){
+    if(open<.014)return;
+    const u0=stemAxis101(base,t),z0=wallDepth101(base);
+    const unfold=ease(open,0,1),swing=(leading?sin(t*4+side):sin(t*3+base))*.042;
+    const w=span*(.18+.82*unfold)*(1+swing),height=length*(leading?1:.22+.78*unfold);
+    const norm=hypot(w,height)||1,thickness=norm*(leading?.202:.21)*(.24+.76*unfold);
+    for(let i=0;i<shoot101.length;i++){
+      const {l,b,vein,seed}=shoot101[i];
+      const arch=sin(l*PI),bend=thickness*b;
+      const u=u0+side*(l*w-.079*height*arch+bend*height/norm);
+      const h=base+l*height+arch*w*.108-bend*w/norm;
+      const z=mix(z0,wallDepth101(h),l)+arch*(2.8+b*side*4);
+      const tone=vein?veinGreen:b<0?(seed<.4?'#d0ee96':lightGreen):(seed<.65?leafGreen:'#82c784');
+      const radius=max(1.75,min(3.39,norm/30))*(vein?1.13:1);
+      paint(u,h,z,radius,tone,ease(open,.02,.32),key+i);
+      if(vein&&l===1){
+        const [x,y]=project(u,h,z);
+        glint(x,y,leading?8:5,'#f0ffb6',.69*fade*unfold);
+      }
+    }
+  }
+  const [x,y]=project(tipX,head+reach*.5,wallDepth101(head));
+  glow(x,y,54,'#afd77d',.12*size*fade);
+  blade(129,1,49,51,ease(head,130,244),1000,false);
+  blade(232,-1,63,62,ease(head,232,348),2000,false);
+  blade(303,1,70,64,ease(head,303,413),3000,false);
+  blade(383,-1,64,62,ease(head,384,480),4000,false);
+  const spread=size*(36+6*ease(front,151,272)+28*ease(front,487,590));
+  blade(head,-1,reach*.81,spread*.93,size,5000,true);
+  blade(head,1,reach,spread,ease(front,10,123),6000,true);
+}
+
+function illuminate101(cam,t,still,front){
   const {nx,nz,dist,project,tip}=cam;
   const faces=[[1,0],[0,1],[-1,0],[0,-1]].map(([a,b])=>[a,b,a*nx+b*nz]).filter(k=>k[2]>.011).sort((a,b)=>a[2]-b[2]);
   glow(540,tip+58,121,gold,.067);
@@ -963,7 +1095,8 @@ function illuminate101(cam,t){
       for(const [u,h,w,col,r,alpha,bright,seed] of lights){
         const [x,y,k]=face(u,h,w);
         const intensity=(bright?.97:shade)*(.94+.06*sin(t*5+seed*13))+.29*pulse;
-        dot(x,y,r*k**.79,col,alpha*f*intensity);
+        const led=!still&&b===1?letterDim101(id,t,u,bright,h,front):1;
+        dot(x,y,r*k**.79,col,alpha*f*intensity*led);
       }
       if(id>0&&id<9&&light>.56){
         const [x,y]=face((id%2?1:-1)*w1,h1,w1);
@@ -1051,7 +1184,7 @@ const shells27=yearSparks.map((path,n)=>{
   for(let x=-70;x<=70;x+=7)for(let y=-84;y<=84;y+=7){
     if(c.isPointInStroke(p,x,y))sparks.push([x,y,rand(x*101+y,n),rand(y*42+x,n+96)]);
   }
-  return {cx:540+149*(n-1.5),cy:464,at:1.63+n*.088,sparks};
+  return {cx:540+149*(n-1.5),cy:464,at:2.00+n*.088,sparks};
 });
 function newYearSky(t,cam,still){
   for(const {cx,cy,at,sparks} of shells27){
@@ -1165,7 +1298,7 @@ function fan101(cam,t,still){
           const q=age-.019*k;
           if(q<0)break;
           const x=cx+sign*sc*dx*(1-exp(-1.76*q)),y=cy+sc*(226*q*q-dy*q);
-          const a=ease(q,1.4,.52)*ease(y,1237,1167)*(1-k/15)*(still?.54:.88);
+          const a=ease(q,1.4,.52)*ease(y,1237,1167)*(1-k/15)*(still?.54:.88*(1-.67*ease(t,2.6,3.14)*ease(t,4.95,4.11)));
           dot(x,y,k?1.94:3.36,k?gold:cream,a);
         }
       }
@@ -1189,7 +1322,8 @@ function fireworksScene(age,still=false){
   }
   fan101(cam,age,still);
   g.globalCompositeOperation='source-over';
-  illuminate101(cam,age);
+  const front=growth101(age);
+  illuminate101(cam,age,still,front);
   for(let i=0;i<86;i++){
     const u=wrap(rand(i,7)+age*(.052+rand(i,51)*.055),1);
     const x=60+950*rand(i,1)+18*cos(i+u*8),y=355+935*u;
@@ -1199,6 +1333,11 @@ function fireworksScene(age,still=false){
   }
   g.globalCompositeOperation='lighter';
   newYearSky(age,cam,still);
+  if(!still){
+    lightFlight101(cam,age,front);
+    g.globalCompositeOperation="source-over";
+    sprout101(cam,age,front);
+  }
   g.restore();
 }
 
