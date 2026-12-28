@@ -39,13 +39,25 @@ svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-
 .screen{position:fixed;inset:0;width:100%;height:100dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:var(--base)}
 #playback{overflow:hidden;display:flex;flex-direction:column}
 #stage{display:block;width:100%;flex:1 1 0px;min-height:0;object-fit:contain;touch-action:manipulation}
-#tools{position:absolute;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 6px);display:flex;gap:8px;align-items:center}
+#tools{position:absolute;justify-content:flex-end;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 6px);display:flex;gap:8px;align-items:center}
 #tools button{min-height:38px;font-size:13px;color:var(--quiet);padding:4px 10px}
 #tools button:hover,.language:hover{color:var(--gold)}
 #tools #listen{margin-right:auto;gap:6px;white-space:nowrap}
 #listen svg{width:18px;height:18px}
 #tools #listen[data-state="quiet"]{color:var(--gold)}
 #tools #listen:hover{color:var(--paper)}
+#tools #writeCard{gap:8px;color:var(--gold);font-weight:600;white-space:nowrap;position:relative}
+#tools #writeCard::after{content:"";position:absolute;inset:-3px 0}
+#tools #writeCard:hover,#tools #writeCard:focus-visible{color:var(--paper)}
+.dot-arrow{width:30px;height:21px;stroke:none;fill:currentColor}
+.dot-arrow g{opacity:var(--lit,1)}
+@media(prefers-reduced-motion:no-preference){
+  .dot-arrow{animation:pointRight 2.65s ease-in-out infinite}
+  .dot-arrow g{animation:lightDots 2.65s ease-in-out calc(var(--col)*65ms) infinite}
+}
+@keyframes pointRight{0%,8%,49%,100%{transform:translateX(-2px)}29%{transform:translateX(3px)}}
+@keyframes lightDots{0%,26%,100%{opacity:var(--lit,1)}5%{opacity:.57}13%{opacity:1;fill:var(--paper)}}
+@media(max-width:370px){#tools #writeCard{gap:6px}.dot-arrow{width:26px;height:18px}}
 #received .replay{white-space:nowrap}
 @media(max-width:370px){#tools{gap:1px}#tools button{padding:4px 6px;font-size:12px}#received .replay{font-size:14px;padding:0 8px;gap:5px}}
 #ending>.language,#maker>.language{position:absolute;right:max(14px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 6px);min-height:38px;padding:4px 10px;color:var(--quiet);font-size:13px;z-index:2}
@@ -158,7 +170,22 @@ fieldset{border:none;min-width:0;padding:0;margin:0}
 </defs></svg>
 <main id="playback" class="screen">
 <canvas id="stage" width="1080" height="1920" aria-label="跨年賀卡動畫" role="img"></canvas>
-<div id="tools"><button id="listen" type="button" data-state="quiet" aria-label="開啟聲音"><svg aria-hidden="true"><use id="soundGlyph" href="#quiet"/></svg><span id="soundLabel">開啟聲音</span></button><button class="language" type="button">English</button><button id="skip" hidden>跳到祝福 <svg><use href="#arrow"/></svg></button></div>
+<div id="tools"><button id="listen" type="button" data-state="quiet" aria-label="開啟聲音"><svg aria-hidden="true"><use id="soundGlyph" href="#quiet"/></svg><span id="soundLabel">開啟聲音</span></button>
+<button id="writeCard" type="button" aria-controls="maker">
+  <svg class="dot-arrow" viewBox="0 0 30 21" aria-hidden="true">
+    <g style="--col:0;--lit:.24"><circle cx="1.5" cy="10.5" r="1.15"/></g>
+    <g style="--col:1;--lit:.4"><circle cx="4.5" cy="10.5" r="1.15"/></g>
+    <g style="--col:2;--lit:.54"><circle cx="7.5" cy="10.5" r="1.15"/></g>
+    <g style="--col:3;--lit:.68"><circle cx="10.5" cy="10.5" r="1.15"/></g>
+    <g style="--col:4;--lit:.8"><circle cx="13.5" cy="10.5" r="1.15"/></g>
+    <g style="--col:5;--lit:.9"><circle cx="16.5" cy="10.5" r="1.15"/></g>
+    <g style="--col:6"><circle cx="19.5" cy="1.5" r="1.15"/><circle cx="19.5" cy="10.5" r="1.15"/><circle cx="19.5" cy="19.5" r="1.15"/></g>
+    <g style="--col:7"><circle cx="22.5" cy="4.5" r="1.15"/><circle cx="22.5" cy="10.5" r="1.15"/><circle cx="22.5" cy="16.5" r="1.15"/></g>
+    <g style="--col:8"><circle cx="25.5" cy="7.5" r="1.15"/><circle cx="25.5" cy="10.5" r="1.15"/><circle cx="25.5" cy="13.5" r="1.15"/></g>
+    <g style="--col:9"><circle cx="28.5" cy="10.5" r="1.15"/></g>
+  </svg><span>寫賀卡</span>
+</button>
+<button class="language" type="button">English</button><button id="skip" hidden>跳到祝福 <svg><use href="#arrow"/></svg></button></div>
 </main>
 <section id="ending" class="screen" hidden aria-label="專屬跨年祝福">
 <button type="button" class="language">English</button>
@@ -1632,7 +1659,7 @@ const END_AT=18.50;
 let nextPlot;
 // 原始範本保留兩種語言，個人姓名與自訂訊息不經過介面翻譯。
 const uiStrings={
- '跳到祝福':'Skip to card','AI 信心':'AI confidence','我的心意':'My heart',
+ '寫賀卡':'Write a card','跳到祝福':'Skip to card','AI 信心':'AI confidence','我的心意':'My heart',
  '換我送一張':'Make a card','再看一次':'Replay','修改':'Edit','分享賀卡':'Share card',
  '下個倒數，試試 Renee 開發的':'Next countdown? Try Renee’s',
  '送一份':'With','的心意':'love','送給誰':'To','你的署名':'From','名字各限 12 字':'Up to 12 characters per name',
@@ -1787,14 +1814,16 @@ function fit(){
   const h=round(max(1710,min(2320,1080*cv.clientHeight/max(1,cv.clientWidth))));
   if(cv.height!==h){cv.height=h;last=-1}
 }
-function play(card,mine=false,lead=false){
-  story={...card};editing=mine;leadIn=lead;mode='play';paused=false;elapsed=lead?-pickup:0;
+function play(card,mine=false,lead=false,resume=null){
+  story={...card};editing=mine;leadIn=lead;mode='play';
+  paused=resume?.paused??false;elapsed=resume?.elapsed??(lead?-pickup:0);
   $('ending').classList.remove('open');
   localize();
+  $('writeCard').hidden=mine;
   $('skip').hidden=!mine;
   showScreen('playback');fit();last=-1;start=performance.now()-elapsed*1000;
   startSound(elapsed);
-  if(!lead)movie(0);
+  if(elapsed>=0)movie(elapsed);
 }
 function frame(now){
   if(!document.hidden&&!paused){
@@ -1862,7 +1891,9 @@ for(const tone of [...Object.keys(wishes),'自訂']){
   const b=document.createElement('button');b.type='button';b.dataset.tone=tone;b.textContent=tone;b.onclick=()=>chooseTone(tone);$('tones').appendChild(b);
 }
 $('another').onclick=()=>chooseTone(activeTone==='自訂'?'溫暖':activeTone);
+let resumePlayback=null;
 function editor(fresh){
+  resumePlayback=mode==='play'?{elapsed,paused,leadIn}:null;
   silence();
   previous={...story};previousPreview=editing;
   if(fresh){
@@ -1875,9 +1906,16 @@ function editor(fresh){
   $('ending').classList.remove('open');
   localize();showScreen('maker');presentTone();postmark();
 }
-$('make').onclick=()=>editor(true);
+$('writeCard').onclick=$('make').onclick=()=>editor(true);
 $('editCard').onclick=()=>editor(false);
-$('back').onclick=()=>{story=previous;editing=previousPreview;localize();finish(2)};
+$('back').onclick=()=>{
+  if(resumePlayback){
+    play(previous,previousPreview,resumePlayback.leadIn,resumePlayback);
+    if(!paused)$('writeCard').focus({preventScroll:true});
+    return;
+  }
+  story=previous;editing=previousPreview;localize();finish(2);
+};
 for(const el of [$('to'),$('from'),$('message')]){
   const check=()=>{
     el.setCustomValidity('');
